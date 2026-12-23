@@ -1,786 +1,382 @@
-/* ========================================
-   BIGJUU TECH PORTFOLIO - ENHANCED JAVASCRIPT
-   Projects + advanced features
-   ======================================== */
+/* ==========================================================================
+   BIGJUU TECH — INTERACTIVE BEHAVIOUR & PROJECT SHOWCASE
+   ========================================================================== */
 
-// ========================================
-// HOW TO ADD NEW PROJECTS:
-// 1. Copy a project object below
-// 2. Change the id (unique), title, description, etc.
-// 3. Update link and github with your actual URLs
-// 4. Add your project image/icon if needed
-// 5. The filter should be 'web', 'mobile', or 'content'
-// ========================================
-
-// ========================================
-// PROJECT DATA
-// ========================================
-const allProjects = [
+const VERIFIED_PROJECTS = [
+    {
+        id: 'klozza-food-delivery',
+        title: 'Klozza Food Delivery',
+        category: 'E-Commerce • Food Delivery',
+        filter: 'web',
+        status: 'Client Platform • Live',
+        image: 'https://images.pexels.com/photos/12725414/pexels-photo-12725414.jpeg',
+        description: 'Comprehensive food delivery platform connecting customers with local restaurants for fast and reliable meal delivery.',
+        fullDescription: 'Klozza is a modern food delivery service connecting customers with partner restaurants through structured food categories, real-time order tracking, and dedicated restaurant and rider portals.',
+        features: [
+            'Restaurant partnership management and onboarding',
+            'Comprehensive food categorisation system',
+            'Real-time order tracking and delivery workflow',
+            'Multi-location coverage across Africa, Europe, and the Middle East',
+            'Dedicated restaurant and rider login portals'
+        ],
+        technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+        link: 'https://klozza.com.ng/'
+    },
+    {
+        id: 'thear-construction',
+        title: 'The AR Construction',
+        category: 'Web Development • Construction',
+        filter: 'web',
+        status: 'Client Website • Live',
+        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&h=600&fit=crop&crop=center',
+        description: 'Corporate website for a building and construction management firm showcasing services, project galleries, and lead capture.',
+        fullDescription: 'A comprehensive business website for The AR Construction firm, featuring modern responsive layouts, structured service showcases, project galleries, and contact integration to establish credibility and generate leads.',
+        features: [
+            'Responsive design optimised for mobile, tablet, and desktop',
+            'Service portfolio with detailed project galleries',
+            'Lead-generation contact forms',
+            'SEO-optimised structure for local business visibility'
+        ],
+        technologies: ['React', 'JavaScript', 'HTML5', 'CSS3'],
+        link: 'https://thearconstruction.com/'
+    },
     {
         id: 'cleliza-spa',
         title: 'Cleliza Spa',
         category: 'Web Development • Wellness',
         filter: 'web',
-        icon: '', // Custom image used instead of icon
+        status: 'Client Website • Live',
         image: 'https://images.pexels.com/photos/6560298/pexels-photo-6560298.jpeg',
-        description: 'Professional spa website offering holistic massage and therapeutic services in Accra, Ghana.',
-        fullDescription: 'Cleliza Spa is a modern wellness website providing comprehensive spa services including massage therapy, pedicure & manicure, facial treatments, reflexology, and sauna sessions. Built to showcase the spa\'s commitment to relaxation and rejuvenation with an elegant, user-friendly interface.',
+        description: 'Professional wellness and spa website offering holistic massage and therapeutic services in Accra, Ghana.',
+        fullDescription: 'Cleliza Spa is a modern wellness website providing comprehensive spa service information — including massage therapy, facials, reflexology, and sauna sessions — paired with online appointment booking.',
         features: [
-            'Online booking system for appointments',
-            'Detailed service portfolio with descriptions',
-            'Contact forms and location information',
-            'Responsive design for all devices',
-            'SEO-optimized content for local visibility'
+            'Online appointment booking system',
+            'Detailed service portfolio and treatment descriptions',
+            'Contact forms and Accra location information',
+            'Responsive, SEO-optimised interface'
         ],
         technologies: ['WordPress', 'PHP', 'HTML5', 'CSS3', 'JavaScript'],
-        link: 'https://clelizaspa.com/',
-        github: '#'
+        link: 'https://clelizaspa.com/'
     },
     {
-        id: 'thear-construction',
-        title: 'The AR Construction',
-        category: 'Web Development • Business',
+        id: 'guess-word-battle',
+        title: 'Guess Word Battle',
+        category: 'Interactive Web • Game',
         filter: 'web',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&h=250&fit=crop&crop=center',
-        description: 'Professional construction company website showcasing services, projects, and expertise in building and construction management.',
-        fullDescription: 'A comprehensive business website for The AR Construction firm, featuring modern design, service showcases, project galleries, and contact integration. Built to establish credibility and attract potential clients in the construction industry.',
+        status: 'Web Experiment • Live',
+        image: 'https://images.pexels.com/photos/8762816/pexels-photo-8762816.jpeg',
+        description: 'Fast-paced interactive word puzzle game where players test their vocabulary and deduction within limited attempts.',
+        fullDescription: 'Guess Word Battle is a fast-paced, browser-based word puzzle game inspired by classic Wordle mechanics. It provides real-time feedback on letter accuracy, scoring, and responsive play across devices.',
         features: [
-            'Responsive design optimized for all devices',
-            'Service portfolio with detailed project galleries',
-            'Contact forms with lead generation',
-            'Professional branding and company information',
-            'SEO-optimized content for local business visibility'
+            'Interactive word-guessing mechanics with limited attempts',
+            'Real-time visual feedback on correct and misplaced letters',
+            'Progress tracking and scoring system',
+            'Deployed for instant zero-install browser play'
         ],
-        technologies: ['React', 'CSS3', 'JavaScript', 'HTML5'],
-        link: 'https://thearconstruction.com/',
-        github: '#'
+        technologies: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Vercel'],
+        link: 'https://guess-word-battle.vercel.app/'
     },
     {
         id: 'brochure-design',
         title: 'BigJuu Tech Services Brochure',
-        category: 'Marketing • Design',
+        category: 'Brand & Digital • Brochure',
         filter: 'content',
-        icon: '',
+        status: 'BigJuu Tech • Live',
         image: 'https://i.ibb.co/yBs9Byvx/Whats-App-Image-2026-04-01-at-12-50-29-PM.jpg',
-        description: 'Professional services brochure showcasing BigJuu Tech offerings, pricing, and expertise in web development and digital solutions.',
-        fullDescription: 'A comprehensive marketing brochure designed to effectively communicate BigJuu Tech\'s services, pricing plans, and technical expertise. The brochure features modern design elements, clear service descriptions, competitive pricing, and compelling calls-to-action to attract potential clients and showcase our commitment to delivering high-quality digital solutions.',
+        description: 'Digital and print-ready services brochure presenting BigJuu Tech offerings, pricing tiers, and technical capabilities.',
+        fullDescription: 'A comprehensive marketing brochure designed to communicate BigJuu Tech services, transparent pricing plans, and technical capabilities across both digital flipbook and print-ready formats.',
         features: [
-            'Professional layout and branding',
-            'Comprehensive service descriptions',
-            'Competitive pricing plans',
-            'High-quality visual design',
-            'Print and digital-ready format',
-            'Call-to-action integration'
+            'Structured service descriptions and pricing plans',
+            'Consistent brand layout and typography',
+            'Print-ready and interactive digital flipbook formats',
+            'Clear conversion calls-to-action'
         ],
-        technologies: ['Adobe Photoshop', 'Corel Draw', 'HTML5', 'CSS3'],
-        link: 'https://online.flippingbook.com/view/581733453/',
-        github: '#'
+        technologies: ['Adobe Photoshop', 'CorelDRAW', 'HTML5', 'CSS3'],
+        link: 'https://online.flippingbook.com/view/581733453/'
     },
     {
         id: 'business-brochure',
         title: 'Business Brochure Design',
-        category: 'Graphic Design • Marketing',
+        category: 'Graphic Design • Brand Identity',
         filter: 'content',
-        icon: '',
+        status: 'Design Project • Live',
         image: 'https://i.ibb.co/WWvL4b3f/Screenshot-2026-04-01-210437.png',
-        description: 'Comprehensive business brochure featuring company profiles, logos, and mockups for professional marketing materials.',
-        fullDescription: 'A complete business brochure design project showcasing professional graphic design skills. The brochure includes company profiles, custom logos, product mockups, and various marketing materials designed to effectively communicate brand identity and business offerings.',
+        description: 'Complete business brochure featuring company profiles, custom logos, and product mockups for corporate marketing.',
+        fullDescription: 'A full business brochure design project encompassing company profile layout, custom logo creation, product visualisations, and print-ready marketing collateral.',
         features: [
-            'Company profile design and layout',
-            'Custom logo creation and branding',
-            'Product mockups and visualizations',
-            'Professional marketing materials',
-            'Print-ready high-resolution designs',
-            'Brand identity development'
+            'Company profile layout and editorial structure',
+            'Custom logo design and visual identity system',
+            'Product mockups and high-resolution print assets'
         ],
-        technologies: ['Adobe Photoshop', 'Corel Draw'],
-        link: 'https://online.flippingbook.com/view/580949835/',
-        github: '#'
-    },
-    {
-        id: 'klozza-food-delivery',
-        title: 'Klozza Food Delivery',
-        category: 'E-commerce • Food Delivery',
-        filter: 'web',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/12725414/pexels-photo-12725414.jpeg',
-        description: 'Comprehensive food delivery platform connecting customers with local restaurants for fast and reliable meal delivery services.',
-        fullDescription: 'Klozza is a modern food delivery service that specializes in satisfying cravings with delicious food delivered quickly and reliably. The platform features partnerships with multiple restaurants, extensive food categories, and seamless ordering experience for customers across Africa, Europe, and the Middle East.',
-        features: [
-            'Restaurant partnership management',
-            'Comprehensive food categorization system',
-            'Real-time order tracking and delivery',
-            'Multi-location coverage (Africa, Europe, Middle East)',
-            'User-friendly ordering interface',
-            'Restaurant and rider login portals'
-        ],
-        technologies: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
-        link: 'https://klozza.com.ng/',
-        github: '#'
-    },
-    {
-        id: 'taskmanager',
-        title: 'TaskFlow Pro',
-        category: 'Productivity • SaaS',
-        filter: 'web',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/7580842/pexels-photo-7580842.jpeg',
-        description: 'Advanced task management application with team collaboration features and real-time updates.',
-        fullDescription: 'A powerful task management tool designed for teams, featuring real-time collaboration, project boards, and comprehensive analytics.',
-        features: [
-            'Kanban-style project boards',
-            'Real-time team collaboration',
-            'Task assignments and notifications',
-            'Time tracking and reporting',
-            'Integration with Slack and Google Calendar'
-        ],
-        technologies: ['Vue.js', 'Express', 'PostgreSQL', 'Socket.io', 'Vuex'],
-        link: 'https://frappe.io/erpnext',
-        github: '#'
-    },
-    {
-        id: 'fitness',
-        title: 'MyfitnessPal',
-        category: 'Health • Fitness',
-        filter: 'mobile',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/19330519/pexels-photo-19330519.jpeg',
-        description: 'Mobile fitness tracking app with workout plans, nutrition tracking, and progress visualization.',
-        fullDescription: 'A comprehensive fitness application that helps users track workouts, monitor nutrition, and visualize their progress with detailed analytics and personalized recommendations.',
-        features: [
-            'Custom workout plan generator',
-            'Calorie and macro tracking',
-            'Exercise library with video tutorials',
-            'Progress photos and measurements',
-            'Social features and challenges'
-        ],
-        technologies: ['React Native', 'Firebase', 'Redux', 'Chart.js', 'Node.js'],
-        link: 'https://apps.apple.com/us/app/myfitnesspal-calorie-counter/id341232718',
-        github: '#'
-    },
-    {
-        id: 'weather',
-        title: 'WeatherNow Dashboard',
-        category: 'Utility • Data Visualization',
-        filter: 'web',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/32637595/pexels-photo-32637595.jpeg',
-        description: 'Beautiful weather dashboard with detailed forecasts, interactive maps, and weather alerts.',
-        fullDescription: 'An elegant weather application providing detailed forecasts, interactive weather maps, and real-time alerts with stunning visualizations.',
-        features: [
-            '7-day detailed weather forecast',
-            'Interactive radar and satellite maps',
-            'Severe weather alerts',
-            'Air quality index monitoring',
-            'Multiple location tracking'
-        ],
-        technologies: ['React', 'OpenWeather API', 'Mapbox', 'Chart.js', 'Tailwind CSS'],
-        link: '#',
-        github: '#'
-    },
-    {
-        id: 'social',
-        title: 'Guess Word Battle',
-        category: 'Games • Entertainment',
-        filter: 'web',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/8762816/pexels-photo-8762816.jpeg',
-        description: 'Guess Word Battle is a fast-paced, interactive word puzzle game where players test their vocabulary and thinking skills by guessing hidden words.',
-        fullDescription: 'Guess Word Battle is a fast-paced, interactive word puzzle game where players test their vocabulary and thinking skills by guessing hidden words. Inspired by classic Wordle-style gameplay, it challenges users to make smart guesses, use clues, and improve accuracy within limited attempts—making it both fun and mentally engaging.',
-        features: [
-            'Word guessing gameplay with limited attempts',
-            'Real-time feedback on correct and incorrect letters',
-            'Vocabulary building and mental challenge',
-            'Interactive puzzle mechanics',
-            'Progress tracking and scoring system'
-        ],
-        technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Vercel'],
-        link: 'https://guess-word-battle.vercel.app/',
-        github: '#'
-    },
-    {
-        id: 'language',
-        title: 'LinguaLearn App',
-        category: 'Education • Language',
-        filter: 'mobile',
-        icon: '', // Custom image used instead of icon
-        image: 'https://images.pexels.com/photos/247819/pexels-photo-247819.jpeg',
-        description: 'Interactive language learning mobile app with AI-powered conversation practice and gamification.',
-        fullDescription: 'An innovative language learning platform that uses AI to provide personalized lessons, conversation practice, and gamified learning experiences.',
-        features: [
-            'AI-powered conversation practice',
-            'Adaptive learning algorithms',
-            'Gamified lesson structure',
-            'Speech recognition and pronunciation feedback',
-            'Offline learning mode'
-        ],
-        technologies: ['React Native', 'TensorFlow', 'Firebase', 'OpenAI API', 'SQLite'],
-        link: '#',
-        github: '#'
-    },
-    {
-        id: 'portfolio',
-        title: 'Creative Portfolio Builder',
-        category: 'Tools • Website Builder',
-        filter: 'web',
-        icon: 'fas fa-palette',
-        description: 'No-code portfolio builder for creatives with drag-and-drop interface and beautiful templates.',
-        fullDescription: 'A powerful yet easy-to-use portfolio builder that enables designers, photographers, and artists to create stunning portfolios without coding knowledge.',
-        features: [
-            'Drag-and-drop page builder',
-            '50+ professional templates',
-            'Custom domain support',
-            'SEO optimization tools',
-            'Analytics and visitor tracking'
-        ],
-        technologies: ['React', 'Node.js', 'MongoDB', 'AWS S3', 'Stripe'],
-        link: '#',
-        github: '#'
-    },
-
-    // ========================================
-    // ADD YOUR REAL PROJECTS BELOW THIS LINE
-    // ========================================
-
-    // Add more projects here...
-    // Copy the template above and customize for each project
-
+        technologies: ['Adobe Photoshop', 'CorelDRAW'],
+        link: 'https://online.flippingbook.com/view/580949835/'
+    }
 ];
 
-// ========================================
-// STATE MANAGEMENT
-// ========================================
 let currentFilter = 'all';
-let displayedProjectsCount = 6;
-const projectsPerLoad = 3;
 
-// ========================================
-// TYPED TEXT EFFECT IN HERO
-// ========================================
-const typedTextElement = document.querySelector('.typed-text');
-const cursorElement = document.querySelector('.cursor-blink');
+// ==========================================================================
+// SCROLL PROGRESS & HEADER STATE
+// ==========================================================================
+const header = document.getElementById('header');
+const scrollProgress = document.getElementById('scroll-progress');
 
-const textArray = ['Tech', 'Automation', 'Design', 'AI Tips'];
-let textArrayIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingSpeed = 150;
-const erasingSpeed = 100;
-const delayBetweenWords = 2000;
-
-function typeText() {
-    if (!typedTextElement) return;
-    const currentText = textArray[textArrayIndex];
-    
-    if (!isDeleting) {
-        typedTextElement.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-        
-        if (charIndex === currentText.length) {
-            isDeleting = true;
-            setTimeout(typeText, delayBetweenWords);
-            return;
-        }
-    } else {
-        typedTextElement.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-        
-        if (charIndex === 0) {
-            isDeleting = false;
-            textArrayIndex = (textArrayIndex + 1) % textArray.length;
-        }
-    }
-    
-    const speed = isDeleting ? erasingSpeed : typingSpeed;
-    setTimeout(typeText, speed);
-}
-
-// ========================================
-// SCROLL PROGRESS BAR
-// ========================================
-function updateScrollProgress() {
-    const scrollProgress = document.getElementById('scroll-progress');
+function handleScroll() {
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrollPercent = (scrollTop / scrollHeight) * 100;
-    scrollProgress.style.width = scrollPercent + '%';
+
+    if (scrollProgress && scrollHeight > 0) {
+        scrollProgress.style.width = `${Math.min((scrollTop / scrollHeight) * 100, 100)}%`;
+    }
+
+    if (header) {
+        header.classList.toggle('is-scrolled', scrollTop > 40);
+    }
+
+    updateActiveNav(scrollTop);
 }
 
-window.addEventListener('scroll', updateScrollProgress);
-
-// ========================================
-// THEME TOGGLE (LIGHT/DARK MODE)
-// ========================================
-const themeToggle = document.getElementById('theme-toggle');
-const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-// Check for saved theme preference or default to 'dark'
-const currentTheme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', currentTheme);
-if (themeToggle) {
-    updateThemeIcon(currentTheme);
-}
-
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
+const navSections = document.querySelectorAll('main section[id]');
+function updateActiveNav(scrollTop) {
+    navSections.forEach((section) => {
+        const top = section.offsetTop - 130;
+        const bottom = top + section.offsetHeight;
+        const id = section.getAttribute('id');
+        const link = document.querySelector(`.nav-link[href="#${id}"]`);
+        if (link) {
+            link.classList.toggle('active', scrollTop >= top && scrollTop < bottom);
+        }
     });
 }
 
-function updateThemeIcon(theme) {
-    const icon = themeToggle.querySelector('i');
-    if (theme === 'dark') {
-        icon.className = 'fas fa-moon';
-    } else {
-        icon.className = 'fas fa-sun';
-    }
-}
+window.addEventListener('scroll', handleScroll, { passive: true });
 
-// ========================================
-// MOBILE NAVIGATION TOGGLE
-// ========================================
-const navMenu = document.getElementById('nav-menu');
+// ==========================================================================
+// MOBILE NAVIGATION DRAWER
+// ==========================================================================
+const mobileNav = document.getElementById('mobile-nav');
 const navToggle = document.getElementById('nav-toggle');
 const navClose = document.getElementById('nav-close');
 
+function setMobileNav(open) {
+    if (!mobileNav || !navToggle) return;
+    mobileNav.classList.toggle('is-open', open);
+    mobileNav.setAttribute('aria-hidden', String(!open));
+    navToggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open && navClose) {
+        navClose.focus();
+    } else if (!open && navToggle) {
+        navToggle.focus();
+    }
+}
+
 if (navToggle) {
-    navToggle.addEventListener('click', () => {
-        navMenu.classList.add('active');
-    });
+    navToggle.addEventListener('click', () => setMobileNav(true));
 }
 
 if (navClose) {
-    navClose.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-    });
+    navClose.addEventListener('click', () => setMobileNav(false));
 }
 
-const navLinks = document.querySelectorAll('.nav-link');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-    });
+document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta').forEach((link) => {
+    link.addEventListener('click', () => setMobileNav(false));
 });
 
-// ========================================
-// ACTIVE NAVIGATION HIGHLIGHTING ON SCROLL
-// ========================================
-const sections = document.querySelectorAll('section[id]');
-
-function activeNavOnScroll() {
-    const scrollY = window.pageYOffset;
-    
-    sections.forEach(section => {
-        const sectionHeight = section.offsetHeight;
-        const sectionTop = section.offsetTop - 100;
-        const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
-        
-        if (navLink) {
-            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                navLink.classList.add('active');
-            } else {
-                navLink.classList.remove('active');
+// ==========================================================================
+// SCROLL REVEAL
+// ==========================================================================
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
             }
-        }
-    });
-}
+        });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+);
 
-window.addEventListener('scroll', activeNavOnScroll);
+document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
-// ========================================
-// HERO CARD 3D TILT EFFECT ON MOUSEMOVE
-// ========================================
-const heroCard = document.getElementById('hero-card');
+// ==========================================================================
+// PROJECTS / CASE STUDIES TRACK
+// ==========================================================================
+const projectsTrack = document.getElementById('projects-track');
+const trackPrev = document.getElementById('track-prev');
+const trackNext = document.getElementById('track-next');
 
-if (heroCard) {
-    heroCard.addEventListener('mousemove', (e) => {
-        const rect = heroCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = ((y - centerY) / centerY) * 15; // Adjust tilt amount (15 degrees)
-        const rotateY = ((x - centerX) / centerX) * 15;
-        
-        heroCard.style.transform = `perspective(1000px) rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-    });
-    
-    heroCard.addEventListener('mouseleave', () => {
-        heroCard.style.transform = '';
-    });
-}
-
-// ========================================
-// INTERSECTION OBSERVER FOR REVEAL ANIMATIONS
-// ========================================
-const revealElements = document.querySelectorAll('[data-reveal]');
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-        }
-    });
-}, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-});
-
-revealElements.forEach(element => {
-    revealObserver.observe(element);
-});
-
-// ========================================
-// ANIMATED COUNTER FOR STATS (Enhanced)
-// ========================================
-const statNumbers = document.querySelectorAll('.stat-number');
-let hasAnimated = false;
-
-const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !hasAnimated) {
-            hasAnimated = true;
-            statNumbers.forEach(stat => {
-                animateCounter(stat);
-            });
-        }
-    });
-}, {
-    threshold: 0.5
-});
-
-const statsSection = document.getElementById('stats-section');
-if (statsSection) {
-    statsObserver.observe(statsSection);
-}
-
-function animateCounter(element) {
-    const target = parseInt(element.getAttribute('data-count'));
-    const duration = 2000;
-    const increment = target / (duration / 16);
-    let current = 0;
-    
-    const updateCounter = () => {
-        current += increment;
-        if (current < target) {
-            element.textContent = Math.ceil(current);
-            requestAnimationFrame(updateCounter);
-        } else {
-            element.textContent = target + '+';
-        }
-    };
-    
-    updateCounter();
-}
-
-// ========================================
-// RENDER PROJECTS DYNAMICALLY
-// ========================================
 function renderProjects() {
-    const projectsGrid = document.getElementById('projects-grid');
-    if (!projectsGrid) {
-        console.error('projects-grid element not found!');
-        return;
-    }
-    
-    projectsGrid.innerHTML = '';
-    
-    const filteredProjects = currentFilter === 'all' 
-        ? allProjects 
-        : allProjects.filter(p => p.filter === currentFilter);
-    
-    const projectsToShow = filteredProjects.slice(0, displayedProjectsCount);
-    
-    projectsToShow.forEach((project, index) => {
-        const projectCard = createProjectCard(project, index);
-        projectsGrid.appendChild(projectCard);
-    });
-    
-    // Update load more button visibility
-    updateLoadMoreButton(filteredProjects.length);
-    
-    // Reattach observers to new elements
-    observeProjectCards();
-}
+    if (!projectsTrack) return;
 
-function createProjectCard(project, index) {
-    const card = document.createElement('article');
-    card.className = 'project-card glass-card';
-    card.setAttribute('data-reveal', '');
-    card.setAttribute('data-project', project.id);
-    
-    card.innerHTML = `
-        <div class="project-image">
-            <div class="project-image-placeholder">
-                ${project.image ? `<img src="${project.image}" alt="${project.title} Logo" style="width: 100%; height: 100%; object-fit: cover;" />` : `<i class="${project.icon}"></i>`}
-            </div>
-            <div class="project-overlay">
-                <button class="btn-icon" aria-label="View ${project.title} details">
-                    <i class="fas fa-eye"></i>
-                </button>
-            </div>
-        </div>
-        <div class="project-content">
-            <div class="project-header">
-                <h3 class="project-title">${project.title}</h3>
-                <span class="project-category">${project.category}</span>
-            </div>
-            <p class="project-description">
-                ${project.description}
-            </p>
-            <div class="project-tags">
-                ${project.technologies.slice(0, 3).map(tech => 
-                    `<span class="tag">${tech}</span>`
-                ).join('')}
-            </div>
-        </div>
-    `;
-    
-    // Add click handler
-    card.addEventListener('click', (e) => {
-        if (!e.target.closest('.btn-icon')) {
-            openModal(project.id);
-        }
-    });
-    
-    // Add overlay button handler
-    const overlayBtn = card.querySelector('.btn-icon');
-    overlayBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openModal(project.id);
-    });
-    
-    // Add tilt effect
-    addTiltEffect(card);
-    
-    return card;
-}
+    const list =
+        currentFilter === 'all'
+            ? VERIFIED_PROJECTS
+            : VERIFIED_PROJECTS.filter((p) => p.filter === currentFilter);
 
-// ========================================
-// PROJECT CARD TILT EFFECT ON HOVER
-// ========================================
-function addTiltEffect(card) {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const tiltAmount = 5;
-        const rotateY = ((x - centerX) / centerX) * tiltAmount;
-        const rotateX = ((centerY - y) / centerY) * tiltAmount;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.02)`;
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
+    projectsTrack.innerHTML = '';
+
+    list.forEach((project) => {
+        const card = document.createElement('article');
+        card.className = 'case-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Inspect ${project.title} case study`);
+
+        card.innerHTML = `
+            <div class="case-card-header">
+                <h3 class="case-card-title">${project.title}</h3>
+                <span class="case-card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="case-card-preview">
+                <img src="${project.image}" alt="${project.title} project preview" loading="lazy">
+                <span class="case-card-status">${project.status}</span>
+            </div>
+            <p class="case-card-desc">${project.description}</p>
+            <div class="case-card-footer">
+                <span class="case-card-category">${project.category}</span>
+                <span class="case-card-tech">${project.technologies.slice(0, 2).join(' · ')}</span>
+            </div>
+        `;
+
+        card.addEventListener('click', () => openModal(project.id));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(project.id);
+            }
+        });
+
+        projectsTrack.appendChild(card);
     });
 }
 
-function observeProjectCards() {
-    const projectCards = document.querySelectorAll('.project-card[data-reveal]');
-    projectCards.forEach(card => {
-        revealObserver.observe(card);
-    });
-}
-
-// ========================================
-// PROJECT FILTERING
-// ========================================
-const filterButtons = document.querySelectorAll('.filter-btn');
-
-filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        // Update active button
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        // Update filter and reset count
-        currentFilter = btn.getAttribute('data-filter');
-        displayedProjectsCount = 6;
-        
-        // Re-render projects
+document.querySelectorAll('.filter-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.getAttribute('data-filter') || 'all';
         renderProjects();
+        if (projectsTrack) {
+            projectsTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        }
     });
 });
 
-// ========================================
-// LOAD MORE PROJECTS
-// ========================================
-const loadMoreBtn = document.getElementById('load-more-projects');
-
-if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', () => {
-        displayedProjectsCount += projectsPerLoad;
-        renderProjects();
+if (trackPrev && projectsTrack) {
+    trackPrev.addEventListener('click', () => {
+        projectsTrack.scrollBy({ left: -380, behavior: 'smooth' });
     });
 }
 
-function updateLoadMoreButton(totalProjects) {
-    const loadMoreSection = document.querySelector('.projects-load-more');
-    if (displayedProjectsCount >= totalProjects) {
-        loadMoreSection.style.display = 'none';
-    } else {
-        loadMoreSection.style.display = 'block';
-    }
+if (trackNext && projectsTrack) {
+    trackNext.addEventListener('click', () => {
+        projectsTrack.scrollBy({ left: 380, behavior: 'smooth' });
+    });
 }
 
-// ========================================
-// PROJECT MODAL SYSTEM
-// ========================================
+// ==========================================================================
+// CASE STUDY MODAL
+// ==========================================================================
 const modal = document.getElementById('project-modal');
 const modalOverlay = document.getElementById('modal-overlay');
 const modalClose = document.getElementById('modal-close');
 const modalBody = document.getElementById('modal-body');
 
 function openModal(projectId) {
-    const project = allProjects.find(p => p.id === projectId);
-    
-    if (!project) return;
-    
-    let techHTML = project.technologies.map(tech => 
-        `<span class="tag">${tech}</span>`
-    ).join('');
-    
+    const project = VERIFIED_PROJECTS.find((p) => p.id === projectId);
+    if (!project || !modal || !modalBody) return;
+
     modalBody.innerHTML = `
-        <h2>${project.title}</h2>
-        <p class="project-modal-description">
-            ${project.description}
-        </p>
-        <div class="project-modal-tech">
-            <h3>Technologies Used</h3>
-            <div class="project-tags">
-                ${techHTML}
+        <div class="modal-body-inner">
+            <span class="eyebrow" style="margin-bottom:0">${project.status} • ${project.category}</span>
+            <h2 class="modal-title" id="modal-title">${project.title}</h2>
+            <img src="${project.image}" alt="${project.title} preview" class="modal-image">
+            <p>${project.fullDescription}</p>
+            <div>
+                <h3 class="eyebrow" style="margin-bottom:0.5rem">Key Deliverables</h3>
+                <ul class="modal-features">
+                    ${project.features.map((f) => `<li>${f}</li>`).join('')}
+                </ul>
+            </div>
+            <div>
+                <h3 class="eyebrow" style="margin-bottom:0.5rem">Verified Stack</h3>
+                <div class="service-tags" style="border-top:none; padding-top:0">
+                    ${project.technologies.map((t) => `<span class="tag-chip">${t}</span>`).join('')}
+                </div>
+            </div>
+            <div class="modal-actions">
+                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--solid">
+                    <span>Visit Live Project</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <a href="#contact" class="pill-btn pill-btn--outline" id="modal-inquire-btn">
+                    <span>Build Something Similar</span>
+                </a>
             </div>
         </div>
-        <div class="modal-actions">
-            <a href="${project.link}" class="btn btn-primary" target="_blank" rel="noopener" ${project.link === '#' ? 'style="pointer-events: none; opacity: 0.6;"' : ''}>
-                <i class="fas fa-external-link-alt"></i>
-                <span>View Live Project</span>
-            </a>
-            <a href="${project.github}" class="btn btn-secondary" target="_blank" rel="noopener" ${project.github === '#' ? 'style="pointer-events: none; opacity: 0.6;"' : ''}>
-                <i class="fab fa-github"></i>
-                <span>View Source Code</span>
-            </a>
-        </div>
     `;
-    
+
+    const inquireBtn = document.getElementById('modal-inquire-btn');
+    if (inquireBtn) {
+        inquireBtn.addEventListener('click', () => closeModal());
+    }
+
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    modalClose.focus();
+    if (modalClose) modalClose.focus();
 }
 
 function closeModal() {
+    if (!modal) return;
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
 }
 
-modalClose.addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', closeModal);
+if (modalClose) modalClose.addEventListener('click', closeModal);
+if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
+    if (e.key === 'Escape') {
+        if (modal && modal.classList.contains('active')) {
+            closeModal();
+        }
+        if (mobileNav && mobileNav.classList.contains('is-open')) {
+            setMobileNav(false);
+        }
     }
 });
 
-// ========================================
-// TOAST NOTIFICATION SYSTEM
-// ========================================
+// ==========================================================================
+// TOAST NOTIFICATION
+// ==========================================================================
 const toast = document.getElementById('toast');
+const toastMessage = document.getElementById('toast-message');
+let toastTimer;
 
-function showToast(message, duration = 3000) {
-    if (!toast) return;
-    const toastMessage = document.getElementById('toast-message');
-    if (!toastMessage) return;
+function showToast(message, duration = 3500) {
+    if (!toast || !toastMessage) return;
     toastMessage.textContent = message;
     toast.classList.add('show');
-    
-    setTimeout(() => {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
         toast.classList.remove('show');
     }, duration);
 }
 
-// ========================================
-// DOWNLOAD README FUNCTIONALITY
-// ========================================
-const downloadReadmeBtn = document.getElementById('download-readme');
-
-if (downloadReadmeBtn) {
-    downloadReadmeBtn.addEventListener('click', () => {
-        const readmeContent = generateReadmeContent();
-        downloadFile('README.md', readmeContent);
-        showToast('README.md downloaded successfully! 📄');
-    });
-}
-
-function generateReadmeContent() {
-    return `# BigJuu Tech Portfolio
-
-## About Me
-
-Hi! I'm **BigJuu Tech**, a passionate Full-Stack Developer and Tech Innovator based in **Accra, Ghana** 🇬🇭.
-
-I specialize in:
-- 💻 Full-Stack Web Development
-- 🤖 Automation & AI Integration
-- 🎨 Modern UI/UX Design
-- 📱 Mobile App Development
-
-## Featured Projects
-
-${allProjects.map((project, index) => `
-### ${index + 1}. ${project.title}
-${project.fullDescription}
-
-**Technologies:** ${project.technologies.join(', ')}
-`).join('\n')}
-
-## Skills
-
-- **Frontend:** React, Vue.js, HTML5, CSS3, JavaScript
-- **Backend:** Node.js, PHP, Python
-- **Database:** MongoDB, MySQL, Firebase, PostgreSQL
-- **Mobile:** React Native
-- **Tools:** Git, Docker, VS Code
-- **Other:** AI/ML, Automation, Content Creation
-
-## Get In Touch
-
-- 📧 Email: you@example.com
-- 📍 Location: Accra, Ghana
-- 💼 Open to opportunities
-
-## Stats
-
-- ✅ 50+ Projects Completed
-- 😊 100+ Happy Clients
-- 📅 5+ Years Experience
-
----
-`;
-}
-// ========================================
-// FORM SUBMISSION HANDLER WITH TOAST
-// ========================================
+// ==========================================================================
+// CONTACT FORM (EMAILJS PRESERVED)
+// ==========================================================================
 const contactForm = document.getElementById('contact-form');
+const submitBtn = document.getElementById('contact-submit');
 
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const formData = new FormData(contactForm);
         const data = {
             name: formData.get('name'),
@@ -788,76 +384,181 @@ if (contactForm) {
             subject: formData.get('subject'),
             message: formData.get('message')
         };
-        
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.querySelector('span').textContent = 'Sending...';
+        }
+
         try {
-            // Initialize EmailJS
+            if (typeof emailjs === 'undefined') {
+                throw new Error('EmailJS SDK not loaded');
+            }
             emailjs.init('Yy-SwEWzgsmpzNz2s');
-            
             const result = await emailjs.send('service_2hjvfws', 'template_gnaihwb', data);
-            
+
             if (result.status === 200) {
-                showToast('Message sent successfully! I\'ll get back to you soon. 👋');
+                showToast('Message sent! We will get back to you shortly.');
                 contactForm.reset();
             } else {
-                showToast('Failed to send message. Please try again.');
+                showToast('Could not send message. Please email info@bigjuu.info.');
             }
-        } catch (error) {
-            console.error('Error:', error);
-            showToast('Failed to send message. Please try again.');
+        } catch (err) {
+            console.error('Contact form error:', err);
+            showToast('Could not send message. Please email info@bigjuu.info.');
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.querySelector('span').textContent = 'Start a Project';
+            }
         }
     });
 }
 
-// ========================================
-// SMOOTH SCROLL ENHANCEMENT
-// ========================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-        
-        e.preventDefault();
-        const target = document.querySelector(href);
-        
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+// ==========================================================================
+// HERO INTERACTIVE SOLUTION BUILDER
+// ==========================================================================
+const BUILD_SOLUTIONS = {
+    web: {
+        label: 'WEB PLATFORM',
+        title: 'Custom Web Apps & Business Platforms',
+        subtitle: 'Engineered for speed, SEO, and real-world conversion.',
+        deliverables: [
+            'Responsive full-stack architecture & clean UI',
+            'Database, authentication & payment/API integrations',
+            'Technical SEO, analytics & production deployment'
+        ],
+        stack: ['React', 'Next.js', 'Node.js', 'PHP / MySQL'],
+        exampleTitle: 'Klozza Food Delivery',
+        exampleLink: 'https://klozza.com.ng/',
+        subject: 'Web Platform Project Inquiry'
+    },
+    mobile: {
+        label: 'MOBILE APPLICATION',
+        title: 'Cross-Platform iOS & Android Apps',
+        subtitle: 'Smooth mobile experiences built for everyday customer use.',
+        deliverables: [
+            'Single codebase for iOS & Android with native feel',
+            'Real-time data sync, notifications & offline support',
+            'App store readiness & backend API integration'
+        ],
+        stack: ['React Native', 'Firebase', 'REST APIs', 'Node.js'],
+        exampleTitle: 'See Mobile & Web Capabilities',
+        exampleLink: 'services.html',
+        subject: 'Mobile Application Project Inquiry'
+    },
+    ai: {
+        label: 'AI & AUTOMATION',
+        title: 'Intelligent Workflows & AI Integration',
+        subtitle: 'Eliminate repetitive manual tasks and connect your tools.',
+        deliverables: [
+            'Automated lead capture, notifications & data pipelines',
+            'Custom AI assistants & smart document/workflow routing',
+            'Reliable API integrations across existing business tools'
+        ],
+        stack: ['Python', 'Node.js', 'AI APIs', 'Webhooks'],
+        exampleTitle: 'Explore Automation Services',
+        exampleLink: 'services.html',
+        subject: 'AI & Business Automation Inquiry'
+    },
+    brand: {
+        label: 'BRAND & UI/UX',
+        title: 'Product Design & Brand Identity Systems',
+        subtitle: 'Clear, credible visuals that turn visitors into clients.',
+        deliverables: [
+            'UI/UX interface design & interactive prototypes',
+            'Company profiles, custom logos & product mockups',
+            'Print-ready & interactive digital brochures'
+        ],
+        stack: ['UI/UX Systems', 'Photoshop', 'CorelDRAW', 'HTML/CSS'],
+        exampleTitle: 'BigJuu Tech Services Brochure',
+        exampleLink: 'https://online.flippingbook.com/view/581733453/',
+        subject: 'Branding & UI/UX Design Inquiry'
+    }
+};
+
+const heroShowcase = document.getElementById('hero-showcase');
+const builderChips = document.querySelectorAll('.builder-chip');
+const heroStartBuild = document.getElementById('hero-start-build');
+
+function renderBuildSolution(key) {
+    const item = BUILD_SOLUTIONS[key];
+    if (!heroShowcase || !item) return;
+
+    builderChips.forEach((chip) => {
+        const isActive = chip.getAttribute('data-build') === key;
+        chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-selected', String(isActive));
+    });
+
+    if (heroStartBuild) {
+        heroStartBuild.href = `contact.html?project=${encodeURIComponent(item.subject)}`;
+    }
+
+    const isExternal = item.exampleLink.startsWith('http');
+
+    heroShowcase.innerHTML = `
+        <div class="showcase-bar">
+            <div class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="showcase-label">BUILD STUDIO / ${item.label}</span>
+            <span class="showcase-live"><span class="live-pulse" aria-hidden="true"></span>Ready</span>
+        </div>
+
+        <div class="showcase-stage">
+            <div>
+                <h2 class="showcase-title" style="font-size:1.35rem;">${item.title}</h2>
+                <p class="showcase-cat">${item.subtitle}</p>
+            </div>
+
+            <ul class="showcase-deliverables">
+                ${item.deliverables.map((d) => `<li><i class="fas fa-check" aria-hidden="true"></i><span>${d}</span></li>`).join('')}
+            </ul>
+
+            <div class="showcase-stack">
+                ${item.stack.map((s) => `<span class="showcase-stack-pill">${s}</span>`).join('')}
+            </div>
+
+            <div class="showcase-info" style="padding-top:0.5rem; border-top:1px solid rgba(255,255,255,0.12);">
+                <div>
+                    <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted-on-dark);">Reference</span>
+                    <p style="font-size:0.875rem; font-weight:600;">${item.exampleTitle}</p>
+                </div>
+                <a href="${item.exampleLink}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="pill-btn pill-btn--light pill-btn--sm">
+                    <span>View</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    `;
+}
+
+builderChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+        renderBuildSolution(chip.getAttribute('data-build') || 'web');
     });
 });
 
-// ========================================
-// HEADER BACKGROUND ON SCROLL
-// ========================================
-const header = document.getElementById('header');
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll > 100) {
-        header.style.background = 'rgba(15, 23, 36, 0.95)';
-        header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.3)';
-    } else {
-        header.style.background = 'rgba(15, 23, 36, 0.8)';
-        header.style.boxShadow = 'none';
+// Pre-fill contact subject from URL ?project=...
+function prefillContactSubject() {
+    const subjectInput = document.getElementById('subject');
+    if (!subjectInput) return;
+    const params = new URLSearchParams(window.location.search);
+    const projectParam = params.get('project');
+    if (projectParam) {
+        subjectInput.value = projectParam;
     }
-});
+}
 
-// ========================================
-// INITIALIZE ON PAGE LOAD
-// ========================================
+// ==========================================================================
+// INITIALIZE
+// ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
-    // Start typing effect
-    setTimeout(typeText, 500);
-    
-    // Render initial projects
+    renderBuildSolution('web');
+    prefillContactSubject();
     renderProjects();
-    
-    // Initial scroll progress
-    updateScrollProgress();
-    
-    console.log('%c🚀 BigJuu Tech Portfolio Loaded Successfully!', 'color: #ff7a18; font-size: 16px; font-weight: bold;');
-    console.log('%c📊 All projects loaded and ready!', 'color: #9aa6b2; font-size: 12px;');
+    handleScroll();
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
 });
