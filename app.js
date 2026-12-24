@@ -417,7 +417,7 @@ function setFormStatus(type, text) {
 }
 
 if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
+    contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
         const formData = new FormData(contactForm);
@@ -431,43 +431,20 @@ if (contactForm) {
             return;
         }
 
-        const data = {
-            name,
-            email,
-            subject,
-            message: `${rawMessage}\n\n[Estimated Tier: ${selectedTier}]`
-        };
+        const bodyLines = [
+            `Name: ${name}`,
+            `Email: ${email}`,
+            `Estimated Tier: ${selectedTier}`,
+            '',
+            'Project Details:',
+            rawMessage
+        ].join('\n');
 
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.querySelector('span').textContent = 'Sending...';
-        }
+        const mailtoUrl = `mailto:info@bigjuu.info?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+        window.location.href = mailtoUrl;
 
-        try {
-            if (typeof emailjs === 'undefined') {
-                throw new Error('EmailJS SDK not loaded');
-            }
-            emailjs.init('Yy-SwEWzgsmpzNz2s');
-            const result = await emailjs.send('service_2hjvfws', 'template_gnaihwb', data);
-
-            if (result.status === 200) {
-                setFormStatus('success', 'Inquiry sent! We will respond to your email shortly.');
-                showToast('Message sent! We will get back to you shortly.');
-                contactForm.reset();
-            } else {
-                setFormStatus('error', 'Could not send message right now. Please email info@bigjuu.info directly.');
-                showToast('Could not send message. Please email info@bigjuu.info.');
-            }
-        } catch (err) {
-            console.error('Contact form error:', err);
-            setFormStatus('error', 'Could not send message right now. Please email info@bigjuu.info directly.');
-            showToast('Could not send message. Please email info@bigjuu.info.');
-        } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.querySelector('span').textContent = 'Send Project Inquiry';
-            }
-        }
+        setFormStatus('success', 'Opening your email app addressed to info@bigjuu.info...');
+        showToast('Opening email to info@bigjuu.info');
     });
 }
 
