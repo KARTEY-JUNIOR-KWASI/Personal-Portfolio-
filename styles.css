@@ -1231,6 +1231,23 @@ ul, ol {
     background-color: var(--color-green);
 }
 
+.service-visual {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.service-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--transition-base);
+}
+
+.service-card:hover .service-visual svg {
+    transform: scale(1.02);
+}
+
 .service-title {
     font-family: var(--font-display);
     font-size: 1.375rem;
