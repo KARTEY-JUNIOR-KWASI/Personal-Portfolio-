@@ -1905,6 +1905,92 @@ ul, ol {
     color: var(--text-muted-on-light);
 }
 
+.contact-detail-card--light {
+    background-color: var(--color-white);
+    border: 1px solid var(--border-dark);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.contact-detail-card--light:hover {
+    border-color: var(--color-black);
+    transform: translateY(-2px);
+}
+
+.copy-email-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-dark-strong);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.copy-email-btn:hover {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+.form-group-label {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.intake-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.intake-chip {
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--border-dark);
+    background-color: var(--color-ivory);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-black);
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.intake-chip:hover {
+    border-color: var(--color-black);
+}
+
+.intake-chip.active {
+    background-color: var(--color-black);
+    color: var(--color-green);
+    border-color: var(--color-black);
+}
+
+.form-status {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.form-status--success {
+    background-color: rgba(121, 188, 104, 0.2);
+    border: 1px solid var(--color-green-dark);
+    color: var(--color-black);
+}
+
+.form-status--error {
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #991b1b;
+}
+
 /* ==========================================================================
    SECTION 10 — FOOTER
    ========================================================================== */

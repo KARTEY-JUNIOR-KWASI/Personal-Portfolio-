@@ -368,21 +368,74 @@ function showToast(message, duration = 3500) {
 }
 
 // ==========================================================================
-// CONTACT FORM (EMAILJS PRESERVED)
+// CONTACT FORM & PROJECT INTAKE (EMAILJS PRESERVED)
 // ==========================================================================
 const contactForm = document.getElementById('contact-form');
 const submitBtn = document.getElementById('contact-submit');
+const formStatus = document.getElementById('form-status');
+const copyEmailBtn = document.getElementById('copy-email-btn');
+const serviceIntakeChips = document.querySelectorAll('#service-intake-chips .intake-chip');
+const tierIntakeChips = document.querySelectorAll('#tier-intake-chips .intake-chip');
+let selectedTier = 'Not sure yet';
+
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText('info@bigjuu.info');
+            showToast('Copied info@bigjuu.info to clipboard!');
+        } catch {
+            showToast('Email: info@bigjuu.info');
+        }
+    });
+}
+
+serviceIntakeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+        serviceIntakeChips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const subjectInput = document.getElementById('subject');
+        const subj = chip.getAttribute('data-subject');
+        if (subjectInput && subj) {
+            subjectInput.value = subj;
+        }
+    });
+});
+
+tierIntakeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+        tierIntakeChips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedTier = chip.getAttribute('data-tier') || 'Not sure yet';
+    });
+});
+
+function setFormStatus(type, text) {
+    if (!formStatus) return;
+    formStatus.hidden = false;
+    formStatus.className = `form-status form-status--${type}`;
+    formStatus.textContent = text;
+}
 
 if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         const formData = new FormData(contactForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const subject = String(formData.get('subject') || '').trim();
+        const rawMessage = String(formData.get('message') || '').trim();
+
+        if (!name || !email || !subject || !rawMessage) {
+            setFormStatus('error', 'Please complete all required fields before sending.');
+            return;
+        }
+
         const data = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            subject: formData.get('subject'),
-            message: formData.get('message')
+            name,
+            email,
+            subject,
+            message: `${rawMessage}\n\n[Estimated Tier: ${selectedTier}]`
         };
 
         if (submitBtn) {
@@ -398,18 +451,21 @@ if (contactForm) {
             const result = await emailjs.send('service_2hjvfws', 'template_gnaihwb', data);
 
             if (result.status === 200) {
+                setFormStatus('success', 'Inquiry sent! We will respond to your email shortly.');
                 showToast('Message sent! We will get back to you shortly.');
                 contactForm.reset();
             } else {
+                setFormStatus('error', 'Could not send message right now. Please email info@bigjuu.info directly.');
                 showToast('Could not send message. Please email info@bigjuu.info.');
             }
         } catch (err) {
             console.error('Contact form error:', err);
+            setFormStatus('error', 'Could not send message right now. Please email info@bigjuu.info directly.');
             showToast('Could not send message. Please email info@bigjuu.info.');
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.querySelector('span').textContent = 'Start a Project';
+                submitBtn.querySelector('span').textContent = 'Send Project Inquiry';
             }
         }
     });

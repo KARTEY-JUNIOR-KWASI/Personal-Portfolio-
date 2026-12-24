@@ -62,8 +62,9 @@
     </div>
 
     <main id="main-content">
-        <section class="section section-green" id="contact" style="padding-top: 2.5rem;">
-            <div class="container">
+        <section class="section hero--editorial" id="contact" style="padding-top: 2.25rem; position: relative;">
+            <div class="hero-grid-bg" aria-hidden="true"></div>
+            <div class="container hero-container">
                 <div class="hero-top-meta hero-anim" style="--delay:0ms;">
                     <span class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Start a Project</span>
                     <span class="hero-location">BIGJUU TECH • Contact</span>
@@ -71,29 +72,40 @@
 
                 <div class="contact-layout">
                     <div data-reveal>
-                        <h1 class="cta-headline">HAVE A CHALLENGE? LET'S BUILD THE SOLUTION.</h1>
+                        <h1 class="cta-headline">HAVE A CHALLENGE? <span class="hero-highlight">LET'S BUILD</span> THE SOLUTION.</h1>
                         <p class="section-lead">
-                            Tell us what you're working on. Let's explore how the right technology can move your business forward.
+                            Tell us what you're working on. Select your service focus and share a few details—we'll respond with clear next steps.
                         </p>
 
                         <div class="contact-details">
-                            <a href="mailto:info@bigjuu.info" class="contact-detail-card">
+                            <div class="contact-detail-card contact-detail-card--light">
                                 <div>
-                                    <div class="contact-detail-label">Email</div>
-                                    <div class="contact-detail-value">info@bigjuu.info</div>
+                                    <div class="contact-detail-label">Primary Email</div>
+                                    <a href="mailto:info@bigjuu.info" class="contact-detail-value">info@bigjuu.info</a>
                                 </div>
-                                <span aria-hidden="true">↗</span>
+                                <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy info@bigjuu.info">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+
+                            <a href="https://wa.me/233256227881" target="_blank" rel="noopener noreferrer" class="contact-detail-card contact-detail-card--light">
+                                <div>
+                                    <div class="contact-detail-label">WhatsApp Direct</div>
+                                    <div class="contact-detail-value">+233 25 622 7881</div>
+                                </div>
+                                <i class="fab fa-whatsapp" style="font-size:1.25rem; color:var(--color-green-dark);" aria-hidden="true"></i>
                             </a>
 
-                            <a href="tel:+233256227881" class="contact-detail-card">
+                            <a href="tel:+233256227881" class="contact-detail-card contact-detail-card--light">
                                 <div>
-                                    <div class="contact-detail-label">Phone / WhatsApp</div>
+                                    <div class="contact-detail-label">Phone</div>
                                     <div class="contact-detail-value">+233 25 622 7881</div>
                                 </div>
                                 <span aria-hidden="true">↗</span>
                             </a>
 
-                            <div class="contact-detail-card">
+                            <div class="contact-detail-card contact-detail-card--light">
                                 <div>
                                     <div class="contact-detail-label">Location</div>
                                     <div class="contact-detail-value">Accra, Ghana — Available Remotely</div>
@@ -104,33 +116,56 @@
                     </div>
 
                     <div class="contact-form-card" data-reveal>
-                        <form id="contact-form" class="form-grid">
+                        <form id="contact-form" class="form-grid" novalidate>
+                            <div class="form-field">
+                                <span class="form-group-label">What do you want to build?</span>
+                                <div class="intake-chips" id="service-intake-chips" role="group" aria-label="Select service type">
+                                    <button type="button" class="intake-chip" data-subject="Web Platform Project Inquiry">Web Platform</button>
+                                    <button type="button" class="intake-chip" data-subject="Mobile Application Project Inquiry">Mobile App</button>
+                                    <button type="button" class="intake-chip" data-subject="AI & Business Automation Inquiry">AI &amp; Automation</button>
+                                    <button type="button" class="intake-chip" data-subject="Branding & UI/UX Design Inquiry">Brand &amp; UI/UX</button>
+                                    <button type="button" class="intake-chip" data-subject="SEO & Cloud Consulting Inquiry">SEO &amp; Cloud</button>
+                                </div>
+                            </div>
+
                             <div class="form-grid-2">
                                 <div class="form-field">
-                                    <label for="name">Your Name</label>
+                                    <label for="name">Your Name *</label>
                                     <input type="text" id="name" name="name" placeholder="Jane Mensah" required autocomplete="name">
                                 </div>
                                 <div class="form-field">
-                                    <label for="email">Your Email</label>
+                                    <label for="email">Your Email *</label>
                                     <input type="email" id="email" name="email" placeholder="jane@company.com" required autocomplete="email">
                                 </div>
                             </div>
 
                             <div class="form-field">
-                                <label for="subject">Project / Subject</label>
+                                <label for="subject">Project / Subject *</label>
                                 <input type="text" id="subject" name="subject" placeholder="Website redesign, web app, or automation" required>
                             </div>
 
                             <div class="form-field">
-                                <label for="message">Project Details</label>
+                                <span class="form-group-label">Estimated Tier (Optional)</span>
+                                <div class="intake-chips" id="tier-intake-chips" role="group" aria-label="Select estimated tier">
+                                    <button type="button" class="intake-chip" data-tier="Starter ($499)">Starter ($499)</button>
+                                    <button type="button" class="intake-chip" data-tier="Professional ($999)">Professional ($999)</button>
+                                    <button type="button" class="intake-chip" data-tier="Enterprise ($1,999+)">Enterprise ($1,999+)</button>
+                                    <button type="button" class="intake-chip active" data-tier="Not sure yet">Not sure yet</button>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="message">Project Details *</label>
                                 <textarea id="message" name="message" placeholder="Tell us about your goals, timeline, and what you're looking to build..." required></textarea>
                             </div>
 
+                            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+
                             <button type="submit" class="pill-btn pill-btn--solid pill-btn--full" id="contact-submit">
-                                <span>Start a Project</span>
+                                <span>Send Project Inquiry</span>
                                 <span class="btn-arrow" aria-hidden="true">↗</span>
                             </button>
-                            <p class="form-note">Direct inquiries are delivered via EmailJS or you can email us directly at <a href="mailto:info@bigjuu.info"><strong>info@bigjuu.info</strong></a>.</p>
+                            <p class="form-note">Delivered via EmailJS or email us directly at <a href="mailto:info@bigjuu.info"><strong>info@bigjuu.info</strong></a>.</p>
                         </form>
                     </div>
                 </div>
