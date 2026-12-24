@@ -477,13 +477,20 @@ const BUILD_SOLUTIONS = {
     }
 };
 
+const BUILD_KEYS = ['web', 'mobile', 'ai', 'brand'];
 const heroShowcase = document.getElementById('hero-showcase');
 const builderChips = document.querySelectorAll('.builder-chip');
 const heroStartBuild = document.getElementById('hero-start-build');
+let currentBuildIndex = 0;
+let buildCycleTimer = null;
+let userInteractedWithStudio = false;
 
 function renderBuildSolution(key) {
     const item = BUILD_SOLUTIONS[key];
     if (!heroShowcase || !item) return;
+
+    const idx = BUILD_KEYS.indexOf(key);
+    if (idx !== -1) currentBuildIndex = idx;
 
     builderChips.forEach((chip) => {
         const isActive = chip.getAttribute('data-build') === key;
@@ -504,14 +511,16 @@ function renderBuildSolution(key) {
             <span class="showcase-live"><span class="live-pulse" aria-hidden="true"></span>Ready</span>
         </div>
 
+        ${!userInteractedWithStudio ? '<div class="studio-progress-track" aria-hidden="true"><div class="studio-progress-fill"></div></div>' : ''}
+
         <div class="showcase-stage">
             <div>
-                <h2 class="showcase-title" style="font-size:1.35rem;">${item.title}</h2>
+                <h2 class="showcase-title" style="font-size:1.3rem;">${item.title}</h2>
                 <p class="showcase-cat">${item.subtitle}</p>
             </div>
 
             <ul class="showcase-deliverables">
-                ${item.deliverables.map((d) => `<li><i class="fas fa-check" aria-hidden="true"></i><span>${d}</span></li>`).join('')}
+                ${item.deliverables.map((d, i) => `<li style="--i:${i}"><i class="fas fa-check" aria-hidden="true"></i><span>${d}</span></li>`).join('')}
             </ul>
 
             <div class="showcase-stack">
@@ -532,11 +541,30 @@ function renderBuildSolution(key) {
     `;
 }
 
+function startBuildCycle() {
+    if (userInteractedWithStudio || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(buildCycleTimer);
+    buildCycleTimer = setInterval(() => {
+        const nextKey = BUILD_KEYS[(currentBuildIndex + 1) % BUILD_KEYS.length];
+        renderBuildSolution(nextKey);
+    }, 5500);
+}
+
 builderChips.forEach((chip) => {
     chip.addEventListener('click', () => {
+        userInteractedWithStudio = true;
+        clearInterval(buildCycleTimer);
+        if (heroShowcase) heroShowcase.classList.add('is-paused');
         renderBuildSolution(chip.getAttribute('data-build') || 'web');
     });
 });
+
+if (heroShowcase) {
+    heroShowcase.addEventListener('mouseenter', () => clearInterval(buildCycleTimer));
+    heroShowcase.addEventListener('mouseleave', () => {
+        if (!userInteractedWithStudio) startBuildCycle();
+    });
+}
 
 // Pre-fill contact subject from URL ?project=...
 function prefillContactSubject() {
@@ -554,6 +582,7 @@ function prefillContactSubject() {
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
     renderBuildSolution('web');
+    startBuildCycle();
     prefillContactSubject();
     renderProjects();
     handleScroll();
