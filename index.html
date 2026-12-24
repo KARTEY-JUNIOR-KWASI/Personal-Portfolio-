@@ -110,7 +110,7 @@
     </div>
 
     <main id="main-content">
-        <!-- HERO -->
+        <!-- HERO (DYNAMIC SERVICE-CYCLING SHOWCASE WITH CUSTOM ILLUSTRATIONS) -->
         <section class="hero hero--editorial" id="top">
             <div class="hero-grid-bg" aria-hidden="true"></div>
             <div class="container hero-container">
@@ -122,51 +122,67 @@
                     <span class="hero-location">Accra, Ghana • Available Remotely</span>
                 </div>
 
-                <div class="hero-split">
-                    <div class="hero-left">
-                        <h1 class="hero-headline hero-anim" style="--delay: 80ms;">
+                <div class="hero-split hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="BigJuu Tech Services Showcase">
+                    <div class="hero-left" id="hero-slide-content" aria-live="polite">
+                        <!-- Dynamically updated per active service slide -->
+                        <span class="hero-slide-tag">01 / SOFTWARE &amp; WEB PLATFORMS</span>
+                        <h1 class="hero-headline">
                             WE BUILD <span class="hero-highlight">DIGITAL SYSTEMS</span> THAT MOVE BUSINESSES FORWARD.
                         </h1>
-
-                        <p class="hero-supporting hero-anim" style="--delay: 150ms;">
-                            From custom web platforms and mobile apps to AI workflow automation and brand systems — select what you want to build to see how we engineer it.
+                        <p class="hero-supporting">
+                            High-performing websites, e-commerce platforms, and custom full-stack web applications engineered for speed, SEO, and real-world growth.
                         </p>
-
-                        <div class="hero-builder-chips hero-anim" style="--delay: 210ms;" role="tablist" aria-label="Choose a solution type">
-                            <button type="button" class="builder-chip active" role="tab" aria-selected="true" data-build="web">
-                                <i class="fas fa-globe" aria-hidden="true"></i>
-                                <span>Web Platform</span>
-                            </button>
-                            <button type="button" class="builder-chip" role="tab" aria-selected="false" data-build="mobile">
-                                <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-                                <span>Mobile App</span>
-                            </button>
-                            <button type="button" class="builder-chip" role="tab" aria-selected="false" data-build="ai">
-                                <i class="fas fa-robot" aria-hidden="true"></i>
-                                <span>AI Automation</span>
-                            </button>
-                            <button type="button" class="builder-chip" role="tab" aria-selected="false" data-build="brand">
-                                <i class="fas fa-pen-nib" aria-hidden="true"></i>
-                                <span>Brand &amp; UI/UX</span>
-                            </button>
-                        </div>
-
-                        <div class="hero-actions hero-anim" style="--delay: 270ms;">
+                        <div class="hero-actions">
                             <a href="work.html" class="pill-btn pill-btn--solid">
                                 <span>Explore Our Work</span>
                                 <span class="btn-arrow" aria-hidden="true">→</span>
                             </a>
-                            <a href="contact.html" class="pill-btn pill-btn--outline" id="hero-start-build">
+                            <a href="contact.html?project=Web%20Platform%20Project%20Inquiry" class="pill-btn pill-btn--outline" id="hero-start-build">
                                 <span>Start a Project</span>
                                 <span class="btn-arrow" aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </div>
 
-                    <div class="hero-right hero-anim" style="--delay: 190ms;">
-                        <div class="hero-showcase" id="hero-showcase" aria-live="polite" aria-label="Interactive solution preview">
-                            <!-- Populated dynamically by app.js -->
+                    <div class="hero-right">
+                        <div class="hero-illustration-stage" id="hero-illustration-stage">
+                            <!-- Custom animated SVG illustration per service -->
                         </div>
+                    </div>
+                </div>
+
+                <div class="hero-slider-controls" aria-label="Select service slide">
+                    <div class="hero-builder-chips" role="tablist" aria-label="Service slides">
+                        <button type="button" class="builder-chip active" role="tab" aria-selected="true" data-slide="0">
+                            <span class="chip-progress" aria-hidden="true"></span>
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                            <span>Web Platforms</span>
+                        </button>
+                        <button type="button" class="builder-chip" role="tab" aria-selected="false" data-slide="1">
+                            <span class="chip-progress" aria-hidden="true"></span>
+                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                            <span>Mobile Apps</span>
+                        </button>
+                        <button type="button" class="builder-chip" role="tab" aria-selected="false" data-slide="2">
+                            <span class="chip-progress" aria-hidden="true"></span>
+                            <i class="fas fa-robot" aria-hidden="true"></i>
+                            <span>AI &amp; Automation</span>
+                        </button>
+                        <button type="button" class="builder-chip" role="tab" aria-selected="false" data-slide="3">
+                            <span class="chip-progress" aria-hidden="true"></span>
+                            <i class="fas fa-pen-nib" aria-hidden="true"></i>
+                            <span>Brand &amp; UI/UX</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-slide-arrows">
+                        <button type="button" class="slide-arrow-btn" id="hero-prev" aria-label="Previous service">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="hero-slide-counter" id="hero-slide-counter">01 / 04</span>
+                        <button type="button" class="slide-arrow-btn" id="hero-next" aria-label="Next service">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
             </div>

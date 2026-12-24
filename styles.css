@@ -793,43 +793,168 @@ ul, ol {
     margin-top: 0.15rem;
 }
 
-.studio-progress-track {
+.hero-slide-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-black);
+    color: var(--color-green);
+    font-family: var(--font-display);
+    font-size: 0.725rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-left.is-entering > * {
+    animation: slideTextIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-left.is-entering > *:nth-child(2) { animation-delay: 60ms; }
+.hero-left.is-entering > *:nth-child(3) { animation-delay: 120ms; }
+.hero-left.is-entering > *:nth-child(4) { animation-delay: 180ms; }
+
+@keyframes slideTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-illustration-stage {
+    position: relative;
+    background-color: var(--color-black);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 1.25rem;
+    box-shadow: 0 24px 54px rgba(17, 17, 17, 0.22);
+    overflow: hidden;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+}
+
+.hero-illustration-stage.is-entering .illus-svg {
+    animation: illusFloatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes illusFloatIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.illus-svg {
     width: 100%;
-    height: 2px;
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
+    height: auto;
+    max-height: 230px;
+    display: block;
+}
+
+.illus-float {
+    animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.illus-float-slow {
+    animation: gentleFloat 6s ease-in-out infinite reverse;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+.illus-dash {
+    stroke-dasharray: 6 6;
+    animation: dashFlow 14s linear infinite;
+}
+
+@keyframes dashFlow {
+    to { stroke-dashoffset: -120; }
+}
+
+.hero-slider-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.35rem;
+}
+
+.builder-chip {
+    position: relative;
     overflow: hidden;
 }
 
-.studio-progress-fill {
-    height: 100%;
+.chip-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
     width: 0%;
     background-color: var(--color-green);
-    animation: studioProgress 5.5s linear forwards;
 }
 
-.hero-showcase:hover .studio-progress-fill,
-.hero-showcase.is-paused .studio-progress-fill {
+.builder-chip.active .chip-progress {
+    animation: chipTimer 6s linear forwards;
+}
+
+.hero-slider.is-paused ~ .hero-slider-controls .builder-chip.active .chip-progress {
     animation-play-state: paused;
 }
 
-@keyframes studioProgress {
+@keyframes chipTimer {
     from { width: 0%; }
     to { width: 100%; }
 }
 
-.showcase-deliverables li {
-    opacity: 0;
-    transform: translateX(-8px);
-    animation: itemSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+.hero-slide-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
 }
 
-@keyframes itemSlideIn {
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.slide-arrow-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-dark-strong);
+    background-color: var(--color-white);
+    color: var(--color-black);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.slide-arrow-btn:hover {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+}
+
+.hero-slide-counter {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted-on-light);
+    min-width: 3.2rem;
+    text-align: center;
 }
 
 .pill-btn .btn-arrow {

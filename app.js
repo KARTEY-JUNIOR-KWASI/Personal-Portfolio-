@@ -416,153 +416,268 @@ if (contactForm) {
 }
 
 // ==========================================================================
-// HERO INTERACTIVE SOLUTION BUILDER
+// HERO DYNAMIC SERVICE SLIDER WITH CUSTOM SVG ILLUSTRATIONS
 // ==========================================================================
-const BUILD_SOLUTIONS = {
-    web: {
-        label: 'WEB PLATFORM',
-        title: 'Custom Web Apps & Business Platforms',
-        subtitle: 'Engineered for speed, SEO, and real-world conversion.',
-        deliverables: [
-            'Responsive full-stack architecture & clean UI',
-            'Database, authentication & payment/API integrations',
-            'Technical SEO, analytics & production deployment'
-        ],
+const HERO_SLIDES = [
+    {
+        tag: '01 / SOFTWARE & WEB PLATFORMS',
+        headlineBefore: 'WE BUILD ',
+        headlineHighlight: 'DIGITAL SYSTEMS',
+        headlineAfter: ' THAT MOVE BUSINESSES FORWARD.',
+        description:
+            'High-performing websites, e-commerce platforms, and custom full-stack web applications engineered for speed, SEO, and real-world growth.',
         stack: ['React', 'Next.js', 'Node.js', 'PHP / MySQL'],
-        exampleTitle: 'Klozza Food Delivery',
-        exampleLink: 'https://klozza.com.ng/',
-        subject: 'Web Platform Project Inquiry'
+        subject: 'Web Platform Project Inquiry',
+        svg: `
+            <svg class="illus-svg" viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Web platform architecture illustration">
+                <rect x="24" y="18" width="372" height="194" rx="14" fill="#1A1A1A" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+                <rect x="24" y="18" width="372" height="32" rx="14" fill="#222222"/>
+                <circle cx="44" cy="34" r="4.5" fill="#79BC68"/>
+                <circle cx="59" cy="34" r="4.5" fill="rgba(255,255,255,0.28)"/>
+                <circle cx="74" cy="34" r="4.5" fill="rgba(255,255,255,0.28)"/>
+                <rect x="130" y="27" width="160" height="14" rx="7" fill="rgba(255,255,255,0.08)"/>
+                <g class="illus-float">
+                    <rect x="44" y="66" width="190" height="72" rx="10" fill="#111111" stroke="#79BC68" stroke-width="1.5"/>
+                    <rect x="58" y="80" width="94" height="10" rx="5" fill="#79BC68"/>
+                    <rect x="58" y="98" width="152" height="7" rx="3.5" fill="rgba(255,255,255,0.35)"/>
+                    <rect x="58" y="112" width="118" height="7" rx="3.5" fill="rgba(255,255,255,0.2)"/>
+                </g>
+                <g class="illus-float-slow">
+                    <rect x="250" y="66" width="126" height="128" rx="10" fill="#F2F0E9"/>
+                    <rect x="264" y="82" width="60" height="8" rx="4" fill="#111111"/>
+                    <rect x="264" y="102" width="98" height="38" rx="6" fill="#79BC68"/>
+                    <path d="M276 128 L294 114 L310 122 L334 108 L350 116" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="264" y="152" width="98" height="8" rx="4" fill="rgba(17,17,17,0.2)"/>
+                    <rect x="264" y="168" width="70" height="8" rx="4" fill="rgba(17,17,17,0.15)"/>
+                </g>
+                <rect x="44" y="150" width="88" height="44" rx="8" fill="#232323" stroke="rgba(255,255,255,0.12)"/>
+                <rect x="56" y="164" width="44" height="7" rx="3.5" fill="#79BC68"/>
+                <rect x="56" y="177" width="62" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+                <rect x="144" y="150" width="90" height="44" rx="8" fill="#232323" stroke="rgba(255,255,255,0.12)"/>
+                <rect x="156" y="164" width="52" height="7" rx="3.5" fill="#FFFFFF"/>
+                <rect x="156" y="177" width="64" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+            </svg>
+        `
     },
-    mobile: {
-        label: 'MOBILE APPLICATION',
-        title: 'Cross-Platform iOS & Android Apps',
-        subtitle: 'Smooth mobile experiences built for everyday customer use.',
-        deliverables: [
-            'Single codebase for iOS & Android with native feel',
-            'Real-time data sync, notifications & offline support',
-            'App store readiness & backend API integration'
-        ],
-        stack: ['React Native', 'Firebase', 'REST APIs', 'Node.js'],
-        exampleTitle: 'See Mobile & Web Capabilities',
-        exampleLink: 'services.html',
-        subject: 'Mobile Application Project Inquiry'
+    {
+        tag: '02 / MOBILE APPLICATIONS',
+        headlineBefore: 'SEAMLESS ',
+        headlineHighlight: 'MOBILE APPS',
+        headlineAfter: ' FOR iOS & ANDROID.',
+        description:
+            'Cross-platform mobile applications engineered for smooth everyday performance, real-time sync, and intuitive customer engagement.',
+        stack: ['React Native', 'iOS & Android', 'Firebase', 'REST APIs'],
+        subject: 'Mobile Application Project Inquiry',
+        svg: `
+            <svg class="illus-svg" viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mobile application UI illustration">
+                <g class="illus-float">
+                    <rect x="144" y="14" width="132" height="202" rx="22" fill="#1A1A1A" stroke="#79BC68" stroke-width="2"/>
+                    <rect x="188" y="24" width="44" height="6" rx="3" fill="rgba(255,255,255,0.25)"/>
+                    <rect x="156" y="42" width="108" height="46" rx="10" fill="#79BC68"/>
+                    <rect x="166" y="53" width="56" height="8" rx="4" fill="#111111"/>
+                    <rect x="166" y="67" width="84" height="7" rx="3.5" fill="rgba(17,17,17,0.55)"/>
+                    <rect x="156" y="98" width="50" height="44" rx="8" fill="#262626"/>
+                    <circle cx="181" cy="116" r="9" fill="#79BC68"/>
+                    <rect x="214" y="98" width="50" height="44" rx="8" fill="#262626"/>
+                    <circle cx="239" cy="116" r="9" fill="#F2F0E9"/>
+                    <rect x="156" y="152" width="108" height="44" rx="8" fill="#F2F0E9"/>
+                    <rect x="166" y="164" width="66" height="7" rx="3.5" fill="#111111"/>
+                    <rect x="166" y="177" width="86" height="6" rx="3" fill="rgba(17,17,17,0.35)"/>
+                </g>
+                <g class="illus-float-slow">
+                    <rect x="34" y="64" width="92" height="58" rx="10" fill="#F2F0E9"/>
+                    <circle cx="52" cy="84" r="7" fill="#79BC68"/>
+                    <rect x="66" y="80" width="46" height="7" rx="3.5" fill="#111111"/>
+                    <rect x="46" y="100" width="66" height="6" rx="3" fill="rgba(17,17,17,0.3)"/>
+                </g>
+                <g class="illus-float-slow">
+                    <rect x="294" y="104" width="96" height="60" rx="10" fill="#222222" stroke="rgba(255,255,255,0.2)"/>
+                    <rect x="308" y="120" width="44" height="7" rx="3.5" fill="#79BC68"/>
+                    <rect x="308" y="135" width="68" height="6" rx="3" fill="rgba(255,255,255,0.35)"/>
+                    <rect x="308" y="147" width="50" height="6" rx="3" fill="rgba(255,255,255,0.2)"/>
+                </g>
+            </svg>
+        `
     },
-    ai: {
-        label: 'AI & AUTOMATION',
-        title: 'Intelligent Workflows & AI Integration',
-        subtitle: 'Eliminate repetitive manual tasks and connect your tools.',
-        deliverables: [
-            'Automated lead capture, notifications & data pipelines',
-            'Custom AI assistants & smart document/workflow routing',
-            'Reliable API integrations across existing business tools'
-        ],
-        stack: ['Python', 'Node.js', 'AI APIs', 'Webhooks'],
-        exampleTitle: 'Explore Automation Services',
-        exampleLink: 'services.html',
-        subject: 'AI & Business Automation Inquiry'
+    {
+        tag: '03 / AI & WORKFLOW AUTOMATION',
+        headlineBefore: 'AUTOMATE ',
+        headlineHighlight: 'SMART WORKFLOWS',
+        headlineAfter: ' WITH PRACTICAL AI.',
+        description:
+            'Connect your tools, automate repetitive operations, and integrate practical AI assistants so your team works faster with fewer errors.',
+        stack: ['Python', 'AI APIs', 'Webhooks', 'Node.js'],
+        subject: 'AI & Business Automation Inquiry',
+        svg: `
+            <svg class="illus-svg" viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI workflow automation nodes illustration">
+                <path class="illus-dash" d="M98 76 L180 115 M98 158 L180 115 M240 115 L322 76 M240 115 L322 158" stroke="#79BC68" stroke-width="2"/>
+                <g class="illus-float">
+                    <circle cx="210" cy="115" r="36" fill="#79BC68"/>
+                    <circle cx="210" cy="115" r="22" fill="#111111"/>
+                    <circle cx="210" cy="115" r="8" fill="#79BC68"/>
+                </g>
+                <g class="illus-float-slow">
+                    <rect x="28" y="48" width="84" height="52" rx="10" fill="#1E1E1E" stroke="rgba(255,255,255,0.2)"/>
+                    <rect x="40" y="64" width="44" height="7" rx="3.5" fill="#79BC68"/>
+                    <rect x="40" y="78" width="58" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                </g>
+                <g class="illus-float-slow">
+                    <rect x="28" y="132" width="84" height="52" rx="10" fill="#1E1E1E" stroke="rgba(255,255,255,0.2)"/>
+                    <rect x="40" y="148" width="48" height="7" rx="3.5" fill="#F2F0E9"/>
+                    <rect x="40" y="162" width="58" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                </g>
+                <g class="illus-float">
+                    <rect x="308" y="48" width="84" height="52" rx="10" fill="#F2F0E9"/>
+                    <rect x="320" y="64" width="48" height="7" rx="3.5" fill="#111111"/>
+                    <rect x="320" y="78" width="58" height="6" rx="3" fill="rgba(17,17,17,0.35)"/>
+                </g>
+                <g class="illus-float">
+                    <rect x="308" y="132" width="84" height="52" rx="10" fill="#F2F0E9"/>
+                    <rect x="320" y="148" width="40" height="7" rx="3.5" fill="#111111"/>
+                    <rect x="320" y="162" width="58" height="6" rx="3" fill="rgba(17,17,17,0.35)"/>
+                </g>
+            </svg>
+        `
     },
-    brand: {
-        label: 'BRAND & UI/UX',
-        title: 'Product Design & Brand Identity Systems',
-        subtitle: 'Clear, credible visuals that turn visitors into clients.',
-        deliverables: [
-            'UI/UX interface design & interactive prototypes',
-            'Company profiles, custom logos & product mockups',
-            'Print-ready & interactive digital brochures'
-        ],
-        stack: ['UI/UX Systems', 'Photoshop', 'CorelDRAW', 'HTML/CSS'],
-        exampleTitle: 'BigJuu Tech Services Brochure',
-        exampleLink: 'https://online.flippingbook.com/view/581733453/',
-        subject: 'Branding & UI/UX Design Inquiry'
+    {
+        tag: '04 / BRANDING & UI/UX DESIGN',
+        headlineBefore: 'CRAFT ',
+        headlineHighlight: 'STANDOUT BRANDS',
+        headlineAfter: ' & PRODUCT INTERFACES.',
+        description:
+            'Human-centred UI/UX design systems, company profiles, logos, and interactive brochures built to earn trust and convert visitors.',
+        stack: ['UI/UX Systems', 'Brand Identity', 'Photoshop', 'CorelDRAW'],
+        subject: 'Branding & UI/UX Design Inquiry',
+        svg: `
+            <svg class="illus-svg" viewBox="0 0 420 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brand identity and UI/UX design system illustration">
+                <g class="illus-float-slow">
+                    <rect x="36" y="30" width="174" height="170" rx="14" fill="#F2F0E9"/>
+                    <rect x="52" y="46" width="52" height="52" rx="12" fill="#79BC68"/>
+                    <text x="78" y="80" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="24" fill="#111111">B</text>
+                    <rect x="116" y="52" width="76" height="10" rx="5" fill="#111111"/>
+                    <rect x="116" y="70" width="56" height="7" rx="3.5" fill="rgba(17,17,17,0.35)"/>
+                    <rect x="52" y="114" width="142" height="1" fill="rgba(17,17,17,0.15)"/>
+                    <circle cx="68" cy="142" r="14" fill="#111111"/>
+                    <circle cx="104" cy="142" r="14" fill="#79BC68"/>
+                    <circle cx="140" cy="142" r="14" fill="#FFFFFF" stroke="rgba(17,17,17,0.2)"/>
+                    <rect x="52" y="170" width="110" height="8" rx="4" fill="rgba(17,17,17,0.25)"/>
+                </g>
+                <g class="illus-float">
+                    <rect x="230" y="40" width="154" height="150" rx="14" fill="#1E1E1E" stroke="#79BC68" stroke-width="1.5"/>
+                    <rect x="246" y="58" width="122" height="56" rx="8" fill="#79BC68"/>
+                    <path d="M270 98 L296 72 L318 90 L338 74 L354 98 Z" fill="#111111"/>
+                    <rect x="246" y="126" width="84" height="8" rx="4" fill="#FFFFFF"/>
+                    <rect x="246" y="142" width="116" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+                    <rect x="246" y="158" width="64" height="16" rx="8" fill="#79BC68"/>
+                </g>
+            </svg>
+        `
     }
-};
+];
 
-const BUILD_KEYS = ['web', 'mobile', 'ai', 'brand'];
-const heroShowcase = document.getElementById('hero-showcase');
-const builderChips = document.querySelectorAll('.builder-chip');
-const heroStartBuild = document.getElementById('hero-start-build');
-let currentBuildIndex = 0;
-let buildCycleTimer = null;
-let userInteractedWithStudio = false;
+const heroSlider = document.getElementById('hero-slider');
+const heroSlideContent = document.getElementById('hero-slide-content');
+const heroIllustrationStage = document.getElementById('hero-illustration-stage');
+const heroSlideCounter = document.getElementById('hero-slide-counter');
+const slideTabs = document.querySelectorAll('.builder-chip[data-slide]');
+const heroPrevBtn = document.getElementById('hero-prev');
+const heroNextBtn = document.getElementById('hero-next');
 
-function renderBuildSolution(key) {
-    const item = BUILD_SOLUTIONS[key];
-    if (!heroShowcase || !item) return;
+let activeSlide = 0;
+let slideTimer = null;
+let sliderPausedByUser = false;
 
-    const idx = BUILD_KEYS.indexOf(key);
-    if (idx !== -1) currentBuildIndex = idx;
+function renderHeroSlide(index) {
+    const slide = HERO_SLIDES[index];
+    if (!heroSlideContent || !heroIllustrationStage || !slide) return;
 
-    builderChips.forEach((chip) => {
-        const isActive = chip.getAttribute('data-build') === key;
-        chip.classList.toggle('active', isActive);
-        chip.setAttribute('aria-selected', String(isActive));
+    activeSlide = index;
+
+    slideTabs.forEach((tab, i) => {
+        const isActive = i === index;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
     });
 
-    if (heroStartBuild) {
-        heroStartBuild.href = `contact.html?project=${encodeURIComponent(item.subject)}`;
+    if (heroSlideCounter) {
+        heroSlideCounter.textContent = `0${index + 1} / 0${HERO_SLIDES.length}`;
     }
 
-    const isExternal = item.exampleLink.startsWith('http');
+    heroSlideContent.classList.remove('is-entering');
+    heroIllustrationStage.classList.remove('is-entering');
+    void heroSlideContent.offsetWidth;
+    heroSlideContent.classList.add('is-entering');
+    heroIllustrationStage.classList.add('is-entering');
 
-    heroShowcase.innerHTML = `
+    heroSlideContent.innerHTML = `
+        <span class="hero-slide-tag">${slide.tag}</span>
+        <h1 class="hero-headline">
+            ${slide.headlineBefore}<span class="hero-highlight">${slide.headlineHighlight}</span>${slide.headlineAfter}
+        </h1>
+        <p class="hero-supporting">${slide.description}</p>
+        <div class="hero-actions">
+            <a href="work.html" class="pill-btn pill-btn--solid">
+                <span>Explore Our Work</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="contact.html?project=${encodeURIComponent(slide.subject)}" class="pill-btn pill-btn--outline">
+                <span>Start a Project</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+    `;
+
+    heroIllustrationStage.innerHTML = `
         <div class="showcase-bar">
             <div class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <span class="showcase-label">BUILD STUDIO / ${item.label}</span>
-            <span class="showcase-live"><span class="live-pulse" aria-hidden="true"></span>Ready</span>
+            <span class="showcase-label">BIGJUU TECH / SERVICE PREVIEW</span>
+            <span class="showcase-live"><span class="live-pulse" aria-hidden="true"></span>Active</span>
         </div>
-
-        ${!userInteractedWithStudio ? '<div class="studio-progress-track" aria-hidden="true"><div class="studio-progress-fill"></div></div>' : ''}
-
-        <div class="showcase-stage">
-            <div>
-                <h2 class="showcase-title" style="font-size:1.3rem;">${item.title}</h2>
-                <p class="showcase-cat">${item.subtitle}</p>
-            </div>
-
-            <ul class="showcase-deliverables">
-                ${item.deliverables.map((d, i) => `<li style="--i:${i}"><i class="fas fa-check" aria-hidden="true"></i><span>${d}</span></li>`).join('')}
-            </ul>
-
-            <div class="showcase-stack">
-                ${item.stack.map((s) => `<span class="showcase-stack-pill">${s}</span>`).join('')}
-            </div>
-
-            <div class="showcase-info" style="padding-top:0.5rem; border-top:1px solid rgba(255,255,255,0.12);">
-                <div>
-                    <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted-on-dark);">Reference</span>
-                    <p style="font-size:0.875rem; font-weight:600;">${item.exampleTitle}</p>
-                </div>
-                <a href="${item.exampleLink}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''} class="pill-btn pill-btn--light pill-btn--sm">
-                    <span>View</span>
-                    <span aria-hidden="true">↗</span>
-                </a>
-            </div>
+        ${slide.svg}
+        <div class="showcase-stack">
+            ${slide.stack.map((s) => `<span class="showcase-stack-pill">${s}</span>`).join('')}
         </div>
     `;
 }
 
-function startBuildCycle() {
-    if (userInteractedWithStudio || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    clearInterval(buildCycleTimer);
-    buildCycleTimer = setInterval(() => {
-        const nextKey = BUILD_KEYS[(currentBuildIndex + 1) % BUILD_KEYS.length];
-        renderBuildSolution(nextKey);
-    }, 5500);
+function startHeroAutoCycle() {
+    if (sliderPausedByUser || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(slideTimer);
+    slideTimer = setInterval(() => {
+        renderHeroSlide((activeSlide + 1) % HERO_SLIDES.length);
+    }, 6000);
 }
 
-builderChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-        userInteractedWithStudio = true;
-        clearInterval(buildCycleTimer);
-        if (heroShowcase) heroShowcase.classList.add('is-paused');
-        renderBuildSolution(chip.getAttribute('data-build') || 'web');
+slideTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-slide') || '0', 10);
+        renderHeroSlide(idx);
+        startHeroAutoCycle();
     });
 });
 
-if (heroShowcase) {
-    heroShowcase.addEventListener('mouseenter', () => clearInterval(buildCycleTimer));
-    heroShowcase.addEventListener('mouseleave', () => {
-        if (!userInteractedWithStudio) startBuildCycle();
+if (heroPrevBtn) {
+    heroPrevBtn.addEventListener('click', () => {
+        renderHeroSlide((activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+        startHeroAutoCycle();
+    });
+}
+
+if (heroNextBtn) {
+    heroNextBtn.addEventListener('click', () => {
+        renderHeroSlide((activeSlide + 1) % HERO_SLIDES.length);
+        startHeroAutoCycle();
+    });
+}
+
+if (heroSlider) {
+    heroSlider.addEventListener('mouseenter', () => {
+        heroSlider.classList.add('is-paused');
+        clearInterval(slideTimer);
+    });
+    heroSlider.addEventListener('mouseleave', () => {
+        heroSlider.classList.remove('is-paused');
+        startHeroAutoCycle();
     });
 }
 
@@ -581,8 +696,8 @@ function prefillContactSubject() {
 // INITIALIZE
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
-    renderBuildSolution('web');
-    startBuildCycle();
+    renderHeroSlide(0);
+    startHeroAutoCycle();
     prefillContactSubject();
     renderProjects();
     handleScroll();
